@@ -1,10 +1,14 @@
 volvo-dealership/
 │
-├── index.php                  # Каталог авто (главная)
+├── index.php                  # Главная (модели)
+├── catalog.php                # Все автомобили
 ├── car.php                    # Карточка авто
+├── electro.php                # Электромобили
 ├── test-drive.php             # Запись на тест-драйв
+├── booking.php                # Бронирование
 ├── contacts.php               # Контакты
 ├── favorites.php              # Избранное
+├── favorite-toggle.php        # Добавить/убрать из избранного
 │
 ├── login.php                  # Вход
 ├── register.php               # Регистрация клиента
@@ -17,38 +21,43 @@ volvo-dealership/
 ├── /admin                     # Панель админа
 │   ├── index.php              # Дашборд
 │   ├── cars.php               # Список авто
-│   ├── car_form.php           # Добавить
+│   ├── car_form.php           # Добавить авто
 │   ├── car_edit.php           # Редактировать авто
-│   ├── users.php              # Сотрудники (только админ)
-│   └── user-form.php          # Создать сотрудника
+│   ├── users.php              # Пользователи (только админ)
+│   └── user_form.php          # Добавить пользователя
 │
 ├── /manager                   # Панель сотрудников
 │   ├── index.php              # Дашборд
 │   ├── leads.php              # Заявки на тест-драйв
 │   ├── sales.php              # Продажи
-│   ├── clients.php            # Клиенты
+│   └── clients.php            # Клиенты
 │
 ├── /config
 │   ├── db.php                 # Подключение к MySQL
-│   ├── auth.php               # Функции авторизации
-│   └── functions.php          # Утилиты (e, redirect, flash)
+│   ├── auth.php               # Авторизация/роли
+│   └── functions.php          # Утилиты (e, redirect, flash, favorites)
 │
 ├── /includes
-│   ├── header.php             # Шапка сайта
+│   ├── header.php             # Шапка (гость)
+│   ├── logged_header.php      # Шапка (авторизован)
 │   ├── footer.php             # Подвал
-│   └── admin-header.php       # Шапка админки + меню
+│   ├── admin_header.php       # Шапка админки + меню
+│   └── car-card.php           # Карточка авто (каталог/избранное)
 │
 ├── /assets
 │   ├── /css
 │   │   ├── style.css
-│   │   └── admin.css
+│   │   ├── admin.css
+│   │   └── custom-select.css
 │   ├── /js
-│   │   └── main.js
+│   │   ├── main.js
+│   │   └── custom-select.js
 │   ├── /images
 │   └── /uploads               # Фото машин
 │
 ├── /sql
-│   └── dump.sql               # База + тестовые данные
+│   ├── dump.sql               # Схема БД
+│   └── favorites.sql          # Миграция таблицы favorites
 │
 ├── .htaccess
 ├── .gitignore
