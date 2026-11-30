@@ -8,7 +8,7 @@ volvo-dealership/
 ├── booking.php                # Бронирование
 ├── contacts.php               # Контакты
 ├── favorites.php              # Избранное
-├── favorite-toggle.php        # Добавить/убрать из избранного
+├── favorite_toggle.php        # Добавить/убрать из избранного
 │
 ├── login.php                  # Вход
 ├── register.php               # Регистрация клиента
@@ -42,7 +42,7 @@ volvo-dealership/
 │   ├── logged_header.php      # Шапка (авторизован)
 │   ├── footer.php             # Подвал
 │   ├── admin_header.php       # Шапка админки + меню
-│   └── car-card.php           # Карточка авто (каталог/избранное)
+│   └── car_card.php           # Карточка авто (каталог/избранное)
 │
 ├── /assets
 │   ├── /css

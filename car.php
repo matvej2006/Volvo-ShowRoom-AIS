@@ -123,6 +123,9 @@ $primaryCta = is_logged()
     ? 'test-drive.php?car=' . (int) $car['id']
     : 'login.php';
 
+$isFavorite = is_logged() ? is_favorite((int) current_user()['id'], (int) $car['id']) : false;
+$favReturn = 'car.php?id=' . (int) $car['id'];
+
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -237,6 +240,19 @@ $primaryCta = is_logged()
                                     <p class="car-unavailable-note">Автомобиль на предпродажной подготовке.</p>
                                 <?php endif; ?>
                             <?php endif; ?>
+
+                            <form method="post" action="favorite_toggle.php" class="fav-inline-form">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="car_id" value="<?= (int) $car['id'] ?>">
+                                <input type="hidden" name="return" value="<?= e($favReturn) ?>">
+                                <button type="submit"
+                                        class="btn btn-outline-dark fav-inline-btn<?= $isFavorite ? ' is-active' : '' ?>">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+                                    </svg>
+                                    <span><?= $isFavorite ? 'В избранном' : 'В избранное' ?></span>
+                                </button>
+                            </form>
                         <?php else: ?>
                             <?php if ($car['status'] === 'available'): ?>
                                 <a href="login.php" class="btn btn-dark">

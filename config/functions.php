@@ -181,3 +181,41 @@ function back(): never
     $ref = $_SERVER['HTTP_REFERER'] ?? '/';
     redirect($ref);
 }
+
+// ---- Избранные автомобили ----
+
+function favorite_ids(int $userId): array
+{
+    try {
+        $stmt = db()->prepare('SELECT car_id FROM favorites WHERE user_id = ?');
+        $stmt->execute([$userId]);
+
+        return array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+    } catch (PDOException $e) {
+        return [];
+    }
+}
+
+function is_favorite(int $userId, int $carId): bool
+{
+    try {
+        $stmt = db()->prepare('SELECT 1 FROM favorites WHERE user_id = ? AND car_id = ? LIMIT 1');
+        $stmt->execute([$userId, $carId]);
+
+        return (bool) $stmt->fetchColumn();
+    } catch (PDOException $e) {
+        return false;
+    }
+}
+
+function favorite_count(int $userId): int
+{
+    try {
+        $stmt = db()->prepare('SELECT COUNT(*) FROM favorites WHERE user_id = ?');
+        $stmt->execute([$userId]);
+
+        return (int) $stmt->fetchColumn();
+    } catch (PDOException $e) {
+        return 0;
+    }
+}

@@ -16,6 +16,10 @@
                 <?php elseif (is_manager()): ?>
                     <button type="button" onclick="location.href='manager/index.php'" class="btn btn-outline" style="padding: 10px 20px; font-size: 12px;">Панель менеджера</button>
                 <?php endif; ?>
+                <?php $favCount = favorite_count((int) current_user()['id']); ?>
+                <button type="button" onclick="location.href='favorites.php'" class="btn btn-outline" style="padding: 10px 20px; font-size: 12px;">
+                    Избранное<?= $favCount > 0 ? ' (' . (int) $favCount . ')' : '' ?>
+                </button>
                 <button type="button" onclick="location.href='profile.php'" class="btn btn-outline" style="padding: 10px 20px; font-size: 12px;">Личный кабинет</button>
                 <button type="button" onclick="location.href='logout.php'" class="btn btn-outline" style="padding: 10px 20px; font-size: 12px;">Выйти</button>
             </div>

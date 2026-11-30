@@ -144,6 +144,20 @@ CREATE TABLE
         INDEX idx_log_entity (entity, entity_id)
     ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
+-- 10. favorites — избранные автомобили пользователей
+CREATE TABLE
+    favorites (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        car_id INT NOT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT fk_fav_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+        CONSTRAINT fk_fav_car FOREIGN KEY (car_id) REFERENCES cars (id) ON DELETE CASCADE,
+        UNIQUE KEY uq_fav (user_id, car_id),
+        INDEX idx_fav_user (user_id),
+        INDEX idx_fav_car (car_id)
+    ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
 -- ПРЕДСТАВЛЕНИЕ ДЛЯ ОТЧЁТА О ПРОДАЖАХ (опционально)
 CREATE
 OR REPLACE VIEW sales_report AS
