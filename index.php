@@ -12,7 +12,7 @@
 <body>
 
     <?php
-    require "config/auth.php";
+    require_once __DIR__ . '/config/auth.php';
     if (is_logged()) {
         require "includes/logged_header.php";
     } else {
