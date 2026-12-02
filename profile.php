@@ -66,9 +66,9 @@ $roleLabelMap = [
 ];
 
 $testDriveStatuses = [
-    'new'         => ['Ожидает', 'pill-amber'],
-    'in_progress' => ['В работе', 'pill-blue'],
-    'done'        => ['Проведён', 'pill-green'],
+    'new'         => ['Ожидание', 'pill-amber'],
+    'in_progress' => ['Одобрен', 'pill-blue'],
+    'done'        => ['Пройден', 'pill-green'],
     'canceled'    => ['Отменён', 'pill-muted'],
 ];
 

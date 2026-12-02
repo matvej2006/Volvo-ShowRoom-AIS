@@ -1281,3 +1281,23 @@
   font-size: 12px;
   white-space: nowrap;
 }
+
+/* ---------- Заявки на тест-драйв ---------- */
+.lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lead-actions form {
+  margin: 0;
+}
+
+.lead-comment {
+  max-width: 260px;
+  white-space: normal;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.45;
+}

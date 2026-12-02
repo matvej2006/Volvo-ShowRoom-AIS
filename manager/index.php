@@ -44,9 +44,9 @@ $recentBookings = $pdo->query(
 )->fetchAll();
 
 $leadStatuses = [
-    'new'         => ['Ожидает', 'pill-new'],
-    'in_progress' => ['В работе', 'pill-progress'],
-    'done'        => ['Проведён', 'pill-done'],
+    'new'         => ['Ожидание', 'pill-new'],
+    'in_progress' => ['Одобрен', 'pill-progress'],
+    'done'        => ['Пройден', 'pill-done'],
     'canceled'    => ['Отменён', 'pill-canceled'],
 ];
 

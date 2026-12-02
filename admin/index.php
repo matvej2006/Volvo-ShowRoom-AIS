@@ -120,11 +120,14 @@ $paymentLabels = [
 ];
 
 $actionLabels = [
-    'user.login'        => 'Вход',
-    'user.logout'       => 'Выход',
-    'user.register'     => 'Регистрация',
-    'booking.create'    => 'Бронирование',
-    'test_drive.create' => 'Тест-драйв',
+    'user.login'         => 'Вход',
+    'user.logout'        => 'Выход',
+    'user.register'      => 'Регистрация',
+    'booking.create'     => 'Бронирование',
+    'test_drive.create'  => 'Тест-драйв',
+    'test_drive.approve' => 'Тест-драйв одобрен',
+    'test_drive.done'    => 'Тест-драйв пройден',
+    'test_drive.cancel'  => 'Тест-драйв отменён',
 ];
 
 $fmtMoney = static fn (float $v): string => number_format($v, 0, ',', ' ') . ' Br';
