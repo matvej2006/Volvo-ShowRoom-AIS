@@ -81,7 +81,7 @@ img {
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 32px);
-  max-width: 1400px;
+  max-width: 1600px;
   z-index: 1000;
   background: rgba(30, 30, 30, 0.65);
   backdrop-filter: var(--glass-blur);
