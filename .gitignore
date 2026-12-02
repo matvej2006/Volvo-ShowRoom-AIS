@@ -8,3 +8,4 @@
 /vendor/
 /sql/
 !/sql/dump.sql
+!/sql/favorites.sql
