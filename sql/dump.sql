@@ -116,7 +116,7 @@ CREATE TABLE
         car_id INT NOT NULL UNIQUE,
         client_id INT NOT NULL,
         manager_id INT NOT NULL,
-        price DECIMAL(8, 2) NOT NULL,
+        price DECIMAL(12, 2) NOT NULL,
         payment_type ENUM ('cash', 'credit', 'leasing', 'card') NOT NULL DEFAULT 'card',
         contract_number VARCHAR(50) NOT NULL UNIQUE,
         comment TEXT NULL,

@@ -30,6 +30,7 @@ volvo-dealership/
 │   ├── index.php              # Дашборд
 │   ├── leads.php              # Заявки на тест-драйв
 │   ├── sales.php              # Продажи
+│   ├── sale_form.php          # Оформление продажи
 │   ├── clients.php            # Список клиентов
 │   └── client.php             # Карточка клиента
 │

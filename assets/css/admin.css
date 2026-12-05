@@ -1407,3 +1407,35 @@
 .modal-card {
   box-shadow: none !important;
 }
+
+/* ---------- Продажи ---------- */
+.sales-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 950px;
+}
+
+.sales-table th,
+.sales-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding-left: 10px;
+  padding-right: 10px;
+  vertical-align: middle;
+}
+
+.sales-table th {
+  white-space: nowrap;
+}
+
+.a-preview-empty {
+  padding: 28px 18px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--a-surface);
+  border: 1px dashed rgba(15, 23, 42, 0.15);
+  border-radius: 16px;
+}

@@ -128,6 +128,7 @@ $actionLabels = [
     'test_drive.approve' => 'Тест-драйв одобрен',
     'test_drive.done'    => 'Тест-драйв пройден',
     'test_drive.cancel'  => 'Тест-драйв отменён',
+    'sale.create'        => 'Продажа',
 ];
 
 $fmtMoney = static fn (float $v): string => number_format($v, 0, ',', ' ') . ' Br';
