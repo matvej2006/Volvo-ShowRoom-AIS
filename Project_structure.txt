@@ -30,7 +30,8 @@ volvo-dealership/
 │   ├── index.php              # Дашборд
 │   ├── leads.php              # Заявки на тест-драйв
 │   ├── sales.php              # Продажи
-│   └── clients.php            # Клиенты
+│   ├── clients.php            # Список клиентов
+│   └── client.php             # Карточка клиента
 │
 ├── /config
 │   ├── db.php                 # Подключение к MySQL

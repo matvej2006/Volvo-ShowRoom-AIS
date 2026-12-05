@@ -1296,8 +1296,103 @@
 
 .lead-comment {
   max-width: 260px;
+  max-height: 96px;
+  overflow-y: auto;
+  overflow-x: hidden;
   white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding-right: 6px;
   color: #64748b;
   font-size: 12px;
   line-height: 1.45;
+  scrollbar-width: thin;
+}
+
+.lead-comment::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lead-comment::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+  border-radius: 999px;
+}
+
+/* ---------- Заявки: широкая таблица ---------- */
+.admin-main-wide {
+  max-width: 1500px;
+}
+
+.leads-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 1050px;
+}
+
+.leads-table th,
+.leads-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding-left: 10px;
+  padding-right: 10px;
+  vertical-align: middle;
+}
+
+.leads-table th {
+  white-space: nowrap;
+}
+
+.leads-table .pill {
+  white-space: nowrap;
+}
+
+.leads-table .lead-comment {
+  max-width: 100%;
+  max-height: 110px;
+}
+
+/* ---------- Клиенты ---------- */
+.clients-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 1000px;
+}
+
+.clients-table th,
+.clients-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  padding-left: 10px;
+  padding-right: 10px;
+  vertical-align: middle;
+}
+
+.clients-table th {
+  white-space: nowrap;
+}
+
+.clients-table .pill {
+  white-space: nowrap;
+}
+
+.clients-table .count-cell {
+  text-align: center;
+}
+
+.client-link {
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.client-link:hover {
+  color: var(--a-accent-2);
+}
+
+.client-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
