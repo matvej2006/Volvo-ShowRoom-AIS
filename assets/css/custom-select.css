@@ -220,3 +220,8 @@
 .cs-menu::-webkit-scrollbar-track {
     background: transparent;
 }
+
+/* Плоское меню без тени */
+.cs-menu {
+    box-shadow: none !important;
+}

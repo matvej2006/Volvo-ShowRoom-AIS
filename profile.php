@@ -555,6 +555,14 @@ $flashError   = flash('error');
                 font-size: 12px;
             }
         }
+        /* Flat: без теней под блоками */
+        .cabinet-sidebar,
+        .cabinet-avatar,
+        .cabinet-stat,
+        .cabinet-stat:hover,
+        .cabinet-panel {
+            box-shadow: none !important;
+        }
     </style>
 </head>
 

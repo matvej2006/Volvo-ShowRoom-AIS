@@ -212,6 +212,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 border-radius: 24px;
             }
         }
+        /* Flat: без теней под блоками */
+        .auth-card {
+            box-shadow: none !important;
+        }
     </style>
 </head>
 

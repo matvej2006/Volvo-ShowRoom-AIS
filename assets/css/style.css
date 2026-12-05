@@ -2454,3 +2454,30 @@ a.contact-value:hover {
 .fav-inline-btn.is-active svg {
   fill: currentColor;
 }
+
+/* ---------- Плоские блоки: без теней ---------- */
+.header,
+.header.scrolled,
+.btn-primary,
+.btn-primary:hover,
+.hero-content,
+.model-card,
+.feature-item,
+.service-card,
+.banner-content,
+.car-gallery-main,
+.car-summary,
+.car-block,
+.car-mini,
+.car-mini:hover,
+.contact-card,
+.contacts-map-info,
+.map-frame,
+.td-card,
+.td-preview,
+.catalog-card,
+.catalog-empty,
+.catalog-toolbar,
+.fav-btn {
+  box-shadow: none !important;
+}

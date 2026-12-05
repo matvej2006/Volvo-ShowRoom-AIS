@@ -1396,3 +1396,14 @@
   flex-direction: column;
   gap: 20px;
 }
+
+/* ---------- Плоские блоки: без теней ---------- */
+:root {
+  --a-shadow: none;
+}
+
+.admin-header,
+.quick:hover,
+.modal-card {
+  box-shadow: none !important;
+}

@@ -281,6 +281,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 gap: 0;
             }
         }
+        /* Flat: без теней под блоками */
+        .auth-card {
+            box-shadow: none !important;
+        }
     </style>
 </head>
 
