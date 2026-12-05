@@ -148,7 +148,7 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
 
     <?php $base = '../'; require __DIR__ . '/../includes/admin_header.php'; ?>
 
-    <main class="admin-main">
+    <main class="admin-main admin-main-wide">
 
         <div class="admin-page-head">
             <div>
@@ -196,16 +196,22 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
         <?php if ($leads !== []): ?>
             <div class="panel">
                 <div style="overflow-x:auto">
-                    <table class="a-table">
+                    <table class="a-table leads-table">
+                        <colgroup>
+                            <col style="width: 14%">
+                            <col style="width: 15%">
+                            <col style="width: 10%">
+                            <col style="width: 43%">
+                            <col style="width: 9%">
+                            <col style="width: 9%">
+                        </colgroup>
                         <thead>
                             <tr>
-                                <th>#</th>
                                 <th>Клиент</th>
                                 <th>Автомобиль</th>
-                                <th>Дата визита</th>
+                                <th>Дата</th>
                                 <th>Комментарий</th>
                                 <th>Статус</th>
-                                <th>Создана</th>
                                 <th>Действия</th>
                             </tr>
                         </thead>
@@ -213,7 +219,6 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
                             <?php foreach ($leads as $lead): ?>
                                 <?php [$statusText, $statusClass] = $statusLabels[$lead['status']] ?? [$lead['status'], 'pill-canceled']; ?>
                                 <tr>
-                                    <td class="a-mono">#<?= (int) $lead['id'] ?></td>
                                     <td>
                                         <span class="a-strong"><?= e($lead['user_name'] ?? 'Гость') ?></span>
                                         <?php if (!empty($lead['user_email']) || !empty($lead['user_phone'])): ?>
@@ -226,14 +231,16 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
                                         <span class="a-strong">Volvo <?= e($lead['model_name']) ?>, <?= e((string) $lead['year']) ?></span>
                                         <span class="cell-sub">VIN: <?= e($lead['vin']) ?></span>
                                     </td>
-                                    <td><?= e($fmtDate($lead['preferred_date'])) ?></td>
+                                    <td>
+                                        <span class="a-strong"><?= e($fmtDate($lead['preferred_date'])) ?></span>
+                                        <span class="cell-sub">Создана: <?= e($fmtDate($lead['created_at'])) ?></span>
+                                    </td>
                                     <td>
                                         <div class="lead-comment">
                                             <?= !empty($lead['comment']) ? e($lead['comment']) : '<span class="a-muted">—</span>' ?>
                                         </div>
                                     </td>
                                     <td><span class="pill <?= $statusClass ?>"><?= e($statusText) ?></span></td>
-                                    <td class="a-muted a-mono"><?= e($fmtDate($lead['created_at'])) ?></td>
                                     <td>
                                         <div class="lead-actions">
                                             <?php if ($lead['status'] === 'new'): ?>
