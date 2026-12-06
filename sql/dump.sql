@@ -180,3 +180,35 @@ FROM
     JOIN car_models m ON m.id = c.model_id
     JOIN users cl ON cl.id = s.client_id
     JOIN users mg ON mg.id = s.manager_id;
+
+-- Демо-данные: admin@volvo.local / admin123, manager@volvo.local / manager123, client@volvo.local / client123
+INSERT IGNORE INTO users (id, name, email, phone, password_hash, role, is_active) VALUES
+(1, 'Администратор', 'admin@volvo.local', '+375 (29) 000-00-01', '$2y$10$hEgIe062gFOQHr74C4G0WOmVEPFXE9IgKseeNpnM6StLig82znj8a', 'admin', 1),
+(2, 'Менеджер', 'manager@volvo.local', '+375 (29) 000-00-02', '$2y$10$EYTtrvTw.0q37CJ4d6fCNOI4nrtLaxzB4r3KOWhH40Uh7b/z08OXO', 'manager', 1),
+(3, 'Клиент', 'client@volvo.local', '+375 (29) 000-00-03', '$2y$10$r7q8SNBDotirHVW0jeJve.T7RELLX8sjkGuhLcNiTaw1P/RKONGQW', 'client', 1);
+
+INSERT IGNORE INTO car_models (id, name, body_type) VALUES
+(1, 'XC90', 'Полноразмерный SUV'),
+(2, 'XC60', 'Среднеразмерный SUV'),
+(3, 'S90', 'Бизнес-седан'),
+(4, 'EX30', 'Компактный электрический SUV');
+
+INSERT IGNORE INTO cars (id, model_id, vin, year, price, mileage, color, description, status, main_image) VALUES
+(1, 1, 'YV1ABC12345678901', 2024, 8990000.00, 0, 'Черный', 'Флагманский гибридный SUV с полным приводом и панорамной крышей.', 'available', NULL),
+(2, 2, 'YV1DEF12345678902', 2024, 6490000.00, 12000, 'Серебристый', 'Практичный среднеразмерный SUV в комплектации Momentum.', 'available', NULL),
+(3, 3, 'YV1GHI12345678903', 2023, 5290000.00, 25000, 'Синий', 'Бизнес-седан с мягким гибридом и отделкой Inscription.', 'sold', NULL),
+(4, 4, 'YV1JKL12345678904', 2025, 3990000.00, 0, 'Белый', 'Компактный электрический SUV для города.', 'available', NULL);
+
+INSERT IGNORE INTO car_config (car_id, engine, engine_volume, power_hp, transmission, fuel, drive, trim, options) VALUES
+(1, '2.0 T8 Recharge', 2.0, 455, 'auto', 'hybrid', 'awd', 'Ultimate', 'Панорамная крыша, Bowers & Wilkins, Pilot Assist'),
+(2, '2.0 B5', 2.0, 250, 'auto', 'petrol', 'awd', 'Momentum', 'Подогрев сидений, камера 360'),
+(3, '2.0 B5', 2.0, 250, 'auto', 'petrol', 'rwd', 'Inscription', 'Кожаный салон, Harman Kardon'),
+(4, 'Single Motor', NULL, 272, 'auto', 'electric', 'rwd', 'Plus', 'Панорама, адаптивный круиз');
+
+INSERT IGNORE INTO test_drives (id, car_id, user_id, preferred_date, comment, status) VALUES
+(1, 1, 3, DATE_ADD(NOW(), INTERVAL 2 DAY), 'Хочу записаться на тест-драйв Volvo XC90.', 'new'),
+(2, 2, 3, DATE_ADD(NOW(), INTERVAL 20 DAY), 'Тест-драйв XC60 перенесён.', 'canceled'),
+(3, 4, 3, DATE_SUB(NOW(), INTERVAL 1 DAY), 'Тест-драйв EX30 пройден.', 'done');
+
+INSERT IGNORE INTO sales (id, car_id, client_id, manager_id, price, payment_type, contract_number, comment, sold_at) VALUES
+(1, 3, 3, 2, 5290000.00, 'card', 'VLV-DEMO-0001', 'Демо-продажа Volvo S90.', NOW());
