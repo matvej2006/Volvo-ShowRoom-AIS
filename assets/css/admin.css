@@ -254,7 +254,7 @@
 /* ---------- Раскладка ---------- */
 .admin-columns {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: 1.8fr 1fr;
   gap: 20px;
   margin-bottom: 0;
 }
