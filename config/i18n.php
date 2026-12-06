@@ -82,6 +82,13 @@ function lang_switch_html(string $class = ''): string
     return $html;
 }
 
+function t(string $text): string
+{
+    $dict = i18n_dict();
+
+    return $dict[$text] ?? $text;
+}
+
 function i18n_dict(): array
 {
     static $dict = null;

@@ -156,7 +156,15 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                 <h1 class="admin-title">Панель управления <span>· обзор сайта</span></h1>
                 <p class="admin-subtitle">Ключевые показатели автосалона в реальном времени</p>
             </div>
-            <div class="admin-date"><?= date('d.m.Y, H:i') ?></div>
+            <div class="admin-head-actions">
+                <div class="admin-export">
+                    <span class="admin-export-label">Экспорт:</span>
+                    <a class="a-btn a-btn-ghost a-btn-sm" href="export.php?format=docx">DOCX</a>
+                    <a class="a-btn a-btn-ghost a-btn-sm" href="export.php?format=xlsx">XLSX</a>
+                    <a class="a-btn a-btn-ghost a-btn-sm" href="export.php?format=pdf">PDF</a>
+                </div>
+                <div class="admin-date"><?= date('d.m.Y, H:i') ?></div>
+            </div>
         </div>
 
         <!-- KPI -->

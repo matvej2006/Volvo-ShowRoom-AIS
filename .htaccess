@@ -13,7 +13,7 @@ RewriteBase /Volvo_Showroom/
 
 # Блокируем прямой доступ к служебным папкам.
 # admin НЕ блокируем — там расположена панель управления.
-RewriteRule ^(config|includes|sql)/ - [F,L]
+RewriteRule ^(config|includes|lib|sql)/ - [F,L]
 
 # Запрет доступа к скрытым и служебным файлам
 <FilesMatch "^\.(env|git|htaccess|gitignore)$">

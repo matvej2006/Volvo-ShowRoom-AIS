@@ -421,6 +421,15 @@ return [
 
     // ---- Admin / manager shared ----
     'Навигация панели' => 'Panel navigation',
+    'Месяц' => 'Month',
+    'Количество' => 'Count',
+    'Показатель' => 'Metric',
+    'Значение' => 'Value',
+    'Сводка по автосалону' => 'Dealership summary',
+    'Сформировано:' => 'Generated:',
+    'Ключевые показатели' => 'Key metrics',
+    'Пользователи по ролям' => 'Users by role',
+    'Экспорт' => 'Export',
     'Найти' => 'Search',
     'Сумма' => 'Amount',
     'Янв' => 'Jan',
