@@ -27,6 +27,7 @@ $roleTitles = [
 
             <?php if ($isAdminPanel): ?>
                 <a href="<?= $base ?>admin/cars.php">Автомобили</a>
+                <a href="<?= $base ?>admin/backup.php">Резервная копия</a>
             <?php endif; ?>
 
             <a href="<?= $base ?>manager/leads.php">Заявки</a>

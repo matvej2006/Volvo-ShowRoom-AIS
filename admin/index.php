@@ -317,6 +317,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                     <a class="quick" href="car_form.php">Добавить авто <span>→</span></a>
                     <a class="quick" href="cars.php">Автомобили <span>→</span></a>
                     <a class="quick" href="users.php">Сотрудники <span>→</span></a>
+                    <a class="quick" href="backup.php">Резервная копия <span>→</span></a>
                     <a class="quick" href="../manager/leads.php">Заявки <span>→</span></a>
                     <a class="quick" href="../manager/sales.php">Продажи <span>→</span></a>
                     <a class="quick" href="../manager/clients.php">Клиенты <span>→</span></a>
