@@ -23,7 +23,7 @@ $roleTitles = [
         </a>
 
         <nav class="admin-nav" aria-label="Навигация панели">
-            <a href="<?= $base ?><?= $isAdminPanel ? 'admin/index.php' : 'manager/index.php' ?>">Дашборд</a>
+            <a href="<?= $base ?><?= $isAdminPanel ? 'admin/index.php' : 'manager/index.php' ?>">Панель управления</a>
 
             <?php if ($isAdminPanel): ?>
                 <a href="<?= $base ?>admin/cars.php">Автомобили</a>
