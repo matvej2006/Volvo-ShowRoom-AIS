@@ -58,8 +58,7 @@ volvo-dealership/
 │   └── /uploads               # Фото машин
 │
 ├── /sql
-│   ├── dump.sql               # Схема БД
-│   └── favorites.sql          # Миграция таблицы favorites
+│   └── dump.sql               # Схема БД + демо-данные
 │
 ├── .htaccess
 ├── .gitignore
