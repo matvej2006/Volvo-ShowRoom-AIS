@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -220,6 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+    <?= lang_switch_html('lang-switch-auth') ?>
     <div class="auth-page">
         <div class="auth-glass">
             <div class="auth-logo">

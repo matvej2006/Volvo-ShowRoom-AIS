@@ -136,7 +136,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -265,7 +265,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                                     <tr>
                                         <td class="a-mono"><?= e($sale['contract_number']) ?></td>
                                         <td class="a-strong">Volvo <?= e($sale['model_name']) ?>, <?= e((string) $sale['year']) ?></td>
-                                        <td><?= e($sale['client_name']) ?></td>
+                                        <td><?= i18n_skip($sale['client_name']) ?></td>
                                         <td class="a-mono a-strong"><?= e($fmtMoney((float) $sale['price'])) ?></td>
                                         <td class="a-muted"><?= e($paymentLabels[$sale['payment_type']] ?? $sale['payment_type']) ?></td>
                                         <td class="a-muted"><?= e($fmtDate($sale['sold_at'])) ?></td>
@@ -337,7 +337,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                             <?php foreach ($recentActivity as $log): ?>
                                 <tr>
                                     <td class="a-muted a-mono"><?= e($fmtDate($log['created_at'])) ?></td>
-                                    <td><?= e($log['user_name'] ?? 'Гость') ?></td>
+                                    <td><?= i18n_skip_or($log['user_name'] ?? '', 'Гость') ?></td>
                                     <td><?= e($actionLabels[$log['action']] ?? $log['action']) ?></td>
                                     <td class="a-muted">
                                         <?php if (!empty($log['entity'])): ?>

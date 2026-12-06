@@ -1,5 +1,8 @@
+<?php
+require_once __DIR__ . '/config/auth.php';
+?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">

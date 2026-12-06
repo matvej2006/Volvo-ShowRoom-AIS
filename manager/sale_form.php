@@ -188,7 +188,7 @@ $fmtMoney = static fn ($value): string => number_format((float) $value, 0, ',', 
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -268,7 +268,7 @@ $fmtMoney = static fn ($value): string => number_format((float) $value, 0, ',', 
                                 <?php foreach ($clients as $client): ?>
                                     <option value="<?= (int) $client['id'] ?>"
                                             <?= (int) $values['client_id'] === (int) $client['id'] ? 'selected' : '' ?>>
-                                        <?= e($client['name']) ?> (<?= e($client['email']) ?>)<?= (int) $client['is_active'] === 1 ? '' : ' — заблокирован' ?>
+                                        <?= i18n_skip($client['name']) ?> (<?= e($client['email']) ?>)<?= (int) $client['is_active'] === 1 ? '' : ' — заблокирован' ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>

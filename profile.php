@@ -94,7 +94,7 @@ $flashSuccess = flash('success');
 $flashError   = flash('error');
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -586,7 +586,7 @@ $flashError   = flash('error');
                 <!-- Sidebar -->
                 <aside class="cabinet-sidebar">
                     <div class="cabinet-avatar"><?= e($initials) ?></div>
-                    <h2 class="cabinet-name"><?= e($user['name']) ?></h2>
+                    <h2 class="cabinet-name"><?= i18n_skip($user['name']) ?></h2>
                     <span class="cabinet-role role-<?= e($user['role'] ?? 'client') ?>">
                         <?= e($roleLabelMap[$user['role'] ?? ''] ?? 'Клиент') ?>
                     </span>

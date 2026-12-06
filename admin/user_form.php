@@ -141,7 +141,7 @@ $statusPill = $values['is_active'] === '1'
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -182,7 +182,7 @@ $statusPill = $values['is_active'] === '1'
                         <div class="a-field">
                             <label for="name">Имя</label>
                             <input type="text" id="name" name="name" class="a-input" maxlength="100"
-                                   value="<?= e((string) $values['name']) ?>" required
+                                   value="<?= i18n_skip((string) $values['name']) ?>" required
                                    placeholder="Имя и фамилия">
                             <?php if (isset($errors['name'])): ?>
                                 <span class="a-field-error"><?= e($errors['name']) ?></span>
@@ -275,7 +275,7 @@ $statusPill = $values['is_active'] === '1'
                 <div class="a-user-preview">
                     <div class="a-user-avatar" id="previewAvatar"><?= e($initials) ?></div>
                     <div class="a-user-preview-name" id="previewName">
-                        <?= $values['name'] !== '' ? e($values['name']) : 'Новый пользователь' ?>
+                        <?= $values['name'] !== '' ? i18n_skip($values['name']) : 'Новый пользователь' ?>
                     </div>
                     <div class="a-user-preview-pills">
                         <span class="pill <?= e($rolePill[1]) ?>" id="previewRole"><?= e($rolePill[0]) ?></span>

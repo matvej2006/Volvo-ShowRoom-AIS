@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -289,6 +289,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 
 <body>
+    <?= lang_switch_html('lang-switch-auth') ?>
     <div class="auth-page">
         <div class="auth-glass">
             <div class="auth-logo">
@@ -310,7 +311,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="form-row">
                     <div class="form-group">
                         <label for="name">Имя</label>
-                        <input type="text" id="name" name="name" value="<?= e(old('name')) ?>" placeholder="Ваше имя" required>
+                        <input type="text" id="name" name="name" value="<?= i18n_skip(old('name')) ?>" placeholder="Ваше имя" required>
                     </div>
                     <div class="form-group">
                         <label for="phone">Телефон</label>

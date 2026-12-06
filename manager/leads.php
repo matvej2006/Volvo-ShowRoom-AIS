@@ -134,7 +134,7 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -220,7 +220,7 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
                                 <?php [$statusText, $statusClass] = $statusLabels[$lead['status']] ?? [$lead['status'], 'pill-canceled']; ?>
                                 <tr>
                                     <td>
-                                        <span class="a-strong"><?= e($lead['user_name'] ?? 'Гость') ?></span>
+                                        <span class="a-strong"><?= i18n_skip_or($lead['user_name'] ?? '', 'Гость') ?></span>
                                         <?php if (!empty($lead['user_email']) || !empty($lead['user_phone'])): ?>
                                             <span class="cell-sub">
                                                 <?= e((string) ($lead['user_email'] ?? '')) ?><?= !empty($lead['user_phone']) ? ' · ' . e((string) $lead['user_phone']) : '' ?>
@@ -237,7 +237,7 @@ $formAction = 'leads.php' . ($backQuery !== '' ? '?' . $backQuery : '');
                                     </td>
                                     <td>
                                         <div class="lead-comment">
-                                            <?= !empty($lead['comment']) ? e($lead['comment']) : '<span class="a-muted">—</span>' ?>
+                                            <?= !empty($lead['comment']) ? i18n_skip($lead['comment']) : '<span class="a-muted">—</span>' ?>
                                         </div>
                                     </td>
                                     <td><span class="pill <?= $statusClass ?>"><?= e($statusText) ?></span></td>

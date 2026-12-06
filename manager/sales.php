@@ -106,7 +106,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -237,11 +237,11 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                                     </td>
                                     <td>
                                         <a class="client-link" href="client.php?id=<?= (int) $sale['client_id'] ?>">
-                                            <?= e($sale['client_name']) ?>
+                                            <?= i18n_skip($sale['client_name']) ?>
                                         </a>
                                         <span class="cell-sub"><?= e($sale['client_email']) ?></span>
                                     </td>
-                                    <td><?= e($sale['manager_name']) ?></td>
+                                    <td><?= i18n_skip($sale['manager_name']) ?></td>
                                     <td class="a-mono a-strong"><?= e($fmtMoney($sale['price'])) ?></td>
                                     <td><?= e($paymentLabels[$sale['payment_type']] ?? $sale['payment_type']) ?></td>
                                     <td class="a-muted a-mono"><?= e($fmtDate($sale['sold_at'])) ?></td>

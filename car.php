@@ -128,7 +128,7 @@ $favReturn = 'car.php?id=' . (int) $car['id'];
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">

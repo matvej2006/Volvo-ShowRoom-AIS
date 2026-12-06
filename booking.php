@@ -104,7 +104,7 @@ $flashSuccess  = flash('success');
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -195,10 +195,7 @@ $flashSuccess  = flash('success');
 
                             <button type="submit" class="btn btn-dark td-submit">Забронировать</button>
 
-                            <p class="td-note">
-                                Бронь действует 48 часов. За это время менеджер свяжется с вами для подтверждения.
-                                После подтверждения автомобиль резервируется за вами до оформления сделки.
-                            </p>
+                            <p class="td-note">Бронь действует 48 часов. За это время менеджер свяжется с вами для подтверждения. После подтверждения автомобиль резервируется за вами до оформления сделки.</p>
                         </form>
                     <?php endif; ?>
                 </div>

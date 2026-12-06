@@ -106,7 +106,7 @@ $fmtNumber = static fn ($value): string => number_format((float) $value, 0, ',',
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">

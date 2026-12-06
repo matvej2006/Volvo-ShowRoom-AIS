@@ -117,7 +117,7 @@ $flashSuccess = flash('success');
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -225,10 +225,7 @@ $flashSuccess = flash('success');
 
                             <button type="submit" class="btn btn-dark td-submit">Отправить заявку</button>
 
-                            <p class="td-note">
-                                Заявка не бронирует автомобиль. С собой нужны паспорт и водительское удостоверение,
-                                стаж вождения — от 2 лет.
-                            </p>
+                            <p class="td-note">Заявка не бронирует автомобиль. С собой нужны паспорт и водительское удостоверение, стаж вождения — от 2 лет.</p>
                         </form>
                     <?php endif; ?>
                 </div>

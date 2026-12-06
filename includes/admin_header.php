@@ -39,7 +39,8 @@ $roleTitles = [
         </nav>
 
         <div class="admin-user">
-            <span class="admin-user-name"><?= e(current_user()['name'] ?? '') ?></span>
+            <?= lang_switch_html('lang-switch-admin') ?>
+            <span class="admin-user-name"><?= i18n_skip(current_user()['name'] ?? '') ?></span>
             <span class="admin-user-role"><?= e($roleTitles[$role] ?? $role) ?></span>
             <a class="admin-btn" href="<?= $base ?>index.php">На сайт</a>
             <a class="admin-btn" href="<?= $base ?>logout.php">Выйти</a>

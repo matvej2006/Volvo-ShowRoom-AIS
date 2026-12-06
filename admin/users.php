@@ -177,7 +177,7 @@ $rolePills = [
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -282,7 +282,7 @@ $rolePills = [
                                 ?>
                                 <tr>
                                     <td class="a-mono">#<?= (int) $user['id'] ?></td>
-                                    <td class="a-strong"><?= e($user['name']) ?></td>
+                                    <td class="a-strong"><?= i18n_skip($user['name']) ?></td>
                                     <td><?= e($user['email']) ?></td>
                                     <td class="a-muted"><?= !empty($user['phone']) ? e($user['phone']) : '—' ?></td>
                                     <td><span class="pill <?= $rolePill ?>"><?= e($roleText) ?></span></td>

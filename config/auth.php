@@ -9,6 +9,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+require_once __DIR__ . '/i18n.php';
+i18n_start();
+
 function auth_login(string $email, string $password): bool
 {
     $stmt = db()->prepare('SELECT * FROM users WHERE email = ? AND is_active = 1 LIMIT 1');

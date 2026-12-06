@@ -100,7 +100,7 @@ $isActive = (int) $client['is_active'] === 1;
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -117,7 +117,7 @@ $isActive = (int) $client['is_active'] === 1;
 
         <div class="admin-page-head">
             <div>
-                <h1 class="admin-title">Клиент <span>· <?= e($client['name']) ?></span></h1>
+                <h1 class="admin-title">Клиент <span>· <?= i18n_skip($client['name']) ?></span></h1>
                 <p class="admin-subtitle"><?= e($client['email']) ?></p>
             </div>
             <a class="a-btn a-btn-ghost" href="clients.php">← К списку клиентов</a>
@@ -174,7 +174,7 @@ $isActive = (int) $client['is_active'] === 1;
                                             <td><?= e($fmtDate($td['preferred_date'])) ?></td>
                                             <td>
                                                 <div class="lead-comment">
-                                                    <?= !empty($td['comment']) ? e($td['comment']) : '<span class="a-muted">—</span>' ?>
+                                                    <?= !empty($td['comment']) ? i18n_skip($td['comment']) : '<span class="a-muted">—</span>' ?>
                                                 </div>
                                             </td>
                                             <td><span class="pill <?= $tdClass ?>"><?= e($tdText) ?></span></td>
@@ -265,7 +265,7 @@ $isActive = (int) $client['is_active'] === 1;
             <aside class="a-side">
                 <div class="a-user-preview">
                     <div class="a-user-avatar"><?= e($initials) ?></div>
-                    <div class="a-user-preview-name"><?= e($client['name']) ?></div>
+                    <div class="a-user-preview-name"><?= i18n_skip($client['name']) ?></div>
                     <div class="a-user-preview-pills">
                         <span class="pill pill-confirmed">Клиент</span>
                         <?php if ($isActive): ?>

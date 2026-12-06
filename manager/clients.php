@@ -128,7 +128,7 @@ $formAction = 'clients.php' . ($backQuery !== '' ? '?' . $backQuery : '');
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -229,7 +229,7 @@ $formAction = 'clients.php' . ($backQuery !== '' ? '?' . $backQuery : '');
                                 <tr>
                                     <td>
                                         <a class="client-link" href="client.php?id=<?= $clientId ?>">
-                                            <?= e($client['name']) ?>
+                                            <?= i18n_skip($client['name']) ?>
                                         </a>
                                     </td>
                                     <td>

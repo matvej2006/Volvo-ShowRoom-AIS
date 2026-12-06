@@ -62,7 +62,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
 
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -130,7 +130,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                                     <?php [$text, $cls] = $leadStatuses[$lead['status']] ?? [$lead['status'], 'pill-canceled']; ?>
                                     <tr>
                                         <td class="a-strong">Volvo <?= e($lead['model_name']) ?>, <?= e((string) $lead['year']) ?></td>
-                                        <td><?= e($lead['user_name'] ?? 'Гость') ?></td>
+                                        <td><?= i18n_skip_or($lead['user_name'] ?? '', 'Гость') ?></td>
                                         <td class="a-muted"><?= e($fmtDate($lead['preferred_date'])) ?></td>
                                         <td><span class="pill <?= $cls ?>"><?= e($text) ?></span></td>
                                     </tr>
@@ -163,7 +163,7 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
                                     <?php [$text, $cls] = $bookingStatuses[$booking['status']] ?? [$booking['status'], 'pill-canceled']; ?>
                                     <tr>
                                         <td class="a-strong">Volvo <?= e($booking['model_name']) ?>, <?= e((string) $booking['year']) ?></td>
-                                        <td><?= e($booking['user_name'] ?? 'Гость') ?></td>
+                                        <td><?= i18n_skip_or($booking['user_name'] ?? '', 'Гость') ?></td>
                                         <td><span class="pill <?= $cls ?>"><?= e($text) ?></span></td>
                                     </tr>
                                 <?php endforeach; ?>

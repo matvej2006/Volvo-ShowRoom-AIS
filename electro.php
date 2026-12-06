@@ -25,7 +25,7 @@ $fmtMoney  = static fn ($v): string => number_format((float) $v, 0, ',', ' ') . 
 $fmtNumber = static fn ($v): string => number_format((float) $v, 0, ',', ' ');
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?= current_lang() ?>">
 
 <head>
     <meta charset="UTF-8">

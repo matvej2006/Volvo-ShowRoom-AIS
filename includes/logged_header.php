@@ -9,8 +9,10 @@
                 <li><a href="index.php#services">Сервис</a></li>
                 <li><a href="test-drive.php">Тест-драйв</a></li>
                 <li><a href="contacts.php">Контакты</a></li>
+                <li class="nav-lang-item"><?= lang_switch_html() ?></li>
             </ul>
             <div class="nav-actions">
+                <?= lang_switch_html() ?>
                 <?php if (is_admin()): ?>
                     <button type="button" onclick="location.href='admin/index.php'" class="btn btn-outline" style="padding: 10px 20px; font-size: 12px;">Панель администратора</button>
                 <?php elseif (is_manager()): ?>
