@@ -311,12 +311,14 @@ $fmtDate  = static fn (?string $dt): string => $dt ? date('d.m.Y H:i', strtotime
         <section class="panel">
             <div class="panel-head">
                 <h2>Быстрые действия</h2>
-            </div>
+            </div>  
             <div class="panel-body">
-                <div class="quick-grid">
+                <div class="quick-grid-1">
                     <a class="quick" href="car_form.php">Добавить авто <span>→</span></a>
                     <a class="quick" href="cars.php">Автомобили <span>→</span></a>
                     <a class="quick" href="users.php">Сотрудники <span>→</span></a>
+                </div>
+                <div class="quick-grid-2">
                     <a class="quick" href="backup.php">Резервная копия <span>→</span></a>
                     <a class="quick" href="../manager/leads.php">Заявки <span>→</span></a>
                     <a class="quick" href="../manager/sales.php">Продажи <span>→</span></a>

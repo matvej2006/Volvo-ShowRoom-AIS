@@ -34,7 +34,7 @@
   top: 12px;
   z-index: 1000;
   width: calc(100% - 32px);
-  max-width: 1400px;
+  max-width: 1600px;
   margin: 12px auto 0;
   background: rgba(30, 30, 30, 0.65);
   backdrop-filter: blur(24px) saturate(160%);
@@ -469,9 +469,16 @@
 .pill-expired               { background: #eef1f5; color: #64748b; }
 
 /* ---------- Быстрые действия ---------- */
-.quick-grid {
+.quick-grid-1 {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.quick-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
