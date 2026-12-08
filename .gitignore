@@ -6,6 +6,5 @@
 .vscode/
 !.vscode/settings.json
 /vendor/
-/sql/
+/sql/*
 !/sql/dump.sql
-!/sql/favorites.sql

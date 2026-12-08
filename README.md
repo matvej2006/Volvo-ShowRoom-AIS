@@ -239,9 +239,7 @@ Volvo_Showroom/
 │   └── tcpdf/                 # TCPDF для генерации PDF
 │
 ├── sql/
-│   ├── dump.sql               # Схема БД + демо-данные
-│   ├── demo_cars.sql          # Дополнительные демо-автомобили
-│   └── favorites.sql          # Таблица избранного
+│   └── dump.sql               # Схема БД + демо-данные
 │
 ├── .htaccess
 ├── .gitignore

@@ -190,25 +190,46 @@ INSERT IGNORE INTO users (id, name, email, phone, password_hash, role, is_active
 INSERT IGNORE INTO car_models (id, name, body_type) VALUES
 (1, 'XC90', 'Полноразмерный SUV'),
 (2, 'XC60', 'Среднеразмерный SUV'),
-(3, 'S90', 'Бизнес-седан'),
-(4, 'EX30', 'Компактный электрический SUV');
+(4, 'EX30', 'Компактный электрический SUV'),
+(6, 'EX60', 'Среднеразмерный электрический SUV'),
+(7, 'EX90', 'Полноразмерный электрический SUV'),
+(8, 'XC40', 'Компактный SUV'),
+(9, 'V60', 'Универсал'),
+(10, 'V60 Cross Country', 'Универсал повышенной проходимости');
 
 INSERT IGNORE INTO cars (id, model_id, vin, year, price, mileage, color, description, status, main_image) VALUES
-(1, 1, 'YV1ABC12345678901', 2024, 8990000.00, 0, 'Черный', 'Флагманский гибридный SUV с полным приводом и панорамной крышей.', 'available', NULL),
-(2, 2, 'YV1DEF12345678902', 2024, 6490000.00, 12000, 'Серебристый', 'Практичный среднеразмерный SUV в комплектации Momentum.', 'available', NULL),
-(3, 3, 'YV1GHI12345678903', 2023, 5290000.00, 25000, 'Синий', 'Бизнес-седан с мягким гибридом и отделкой Inscription.', 'sold', NULL),
-(4, 4, 'YV1JKL12345678904', 2025, 3990000.00, 0, 'Белый', 'Компактный электрический SUV для города.', 'available', NULL);
+(1, 1, 'YV1ABC12345678901', 2024, 8990000.00, 0, 'Черный', 'Флагманский гибридный SUV с полным приводом и панорамной крышей.', 'available', 'assets/uploads/xc90_main_image.avif'),
+(2, 2, 'YV1DEF12345678902', 2024, 6490000.00, 12000, 'Серебристый', 'Практичный среднеразмерный SUV в комплектации Momentum.', 'available', 'assets/uploads/xc60_main_image.avif'),
+(4, 4, 'YV1JKL12345678904', 2025, 3990000.00, 0, 'Белый', 'Компактный электрический SUV для города.', 'available', 'assets/uploads/ex30_main_image.avif'),
+(6, 6, 'YV1EX601234567890', 2026, 7290000.00, 0, 'Denim Blue', 'Среднеразмерный электрический SUV с запасом хода до 550 км, панорамной крышей и аудиосистемой Bowers & Wilkins.', 'available', 'assets/uploads/ex60_main_image.avif'),
+(7, 7, 'YV1EX901234567891', 2026, 9490000.00, 0, 'Crystal White', 'Флагманский электрический SUV с семью местами, LiDAR и запасом хода до 600 км.', 'available', 'assets/uploads/ex90_main_image.avif'),
+(8, 8, 'YV1XC401234567892', 2024, 4890000.00, 15000, 'Белый', 'Компактный городской SUV с мягким гибридом, панорамной крышей и камерами кругового обзора.', 'available', 'assets/uploads/xc40_main_image.avif'),
+(9, 9, 'YV1V6012345678930', 2024, 4590000.00, 20000, 'Серый', 'Практичный универсал с мягким гибридом, большим багажником и отделкой Inscription.', 'available', 'assets/uploads/v60_main_image.png'),
+(10, 10, 'YV1V6C12345678931', 2024, 4890000.00, 18000, 'Зелёный', 'Универсал повышенной проходимости с увеличенным клиренсом, полным приводом и режимом Off Road.', 'available', 'assets/uploads/v60_cross_country_main_image.png');
 
 INSERT IGNORE INTO car_config (car_id, engine, engine_volume, power_hp, transmission, fuel, drive, trim, options) VALUES
 (1, '2.0 T8 Recharge', 2.0, 455, 'auto', 'hybrid', 'awd', 'Ultimate', 'Панорамная крыша, Bowers & Wilkins, Pilot Assist'),
 (2, '2.0 B5', 2.0, 250, 'auto', 'petrol', 'awd', 'Momentum', 'Подогрев сидений, камера 360'),
-(3, '2.0 B5', 2.0, 250, 'auto', 'petrol', 'rwd', 'Inscription', 'Кожаный салон, Harman Kardon'),
-(4, 'Single Motor', NULL, 272, 'auto', 'electric', 'rwd', 'Plus', 'Панорама, адаптивный круиз');
+(4, 'Single Motor', NULL, 272, 'auto', 'electric', 'rwd', 'Plus', 'Панорама, адаптивный круиз'),
+(6, 'Twin Motor', NULL, 400, 'auto', 'electric', 'awd', 'Ultra', 'Панорамная крыша, Bowers & Wilkins, камера 360, адаптивный круиз'),
+(7, 'Twin Motor, батарея 111 кВт·ч', NULL, 517, 'auto', 'electric', 'awd', 'Ultra', 'Панорамная крыша, LiDAR, Bowers & Wilkins, семь мест'),
+(8, '2.0 B4 Mild Hybrid', 2.0, 197, 'auto', 'petrol', 'awd', 'Ultimate', 'Панорамная крыша, камера 360, подогрев сидений'),
+(9, '2.0 B4 Mild Hybrid', 2.0, 197, 'auto', 'petrol', 'fwd', 'Inscription', 'Панорамная крыша, электропривод багажника, подогрев сидений'),
+(10, '2.0 B5 Mild Hybrid', 2.0, 250, 'auto', 'petrol', 'awd', 'Cross Country', 'Режим Off Road, увеличенный клиренс, защита кузова, панорамная крыша');
+
+INSERT IGNORE INTO car_images (car_id, path, sort_order) VALUES
+(1, 'assets/uploads/xc90_main_image.avif', 0),
+(2, 'assets/uploads/xc60_main_image.avif', 0),
+(4, 'assets/uploads/ex30_main_image.avif', 0),
+(6, 'assets/uploads/ex60_main_image.avif', 0),
+(7, 'assets/uploads/ex90_main_image.avif', 0),
+(8, 'assets/uploads/xc40_main_image.avif', 0),
+(9, 'assets/uploads/v60_main_image.png', 0),
+(10, 'assets/uploads/v60_cross_country_main_image.png', 0);
 
 INSERT IGNORE INTO test_drives (id, car_id, user_id, preferred_date, comment, status) VALUES
 (1, 1, 3, DATE_ADD(NOW(), INTERVAL 2 DAY), 'Хочу записаться на тест-драйв Volvo XC90.', 'new'),
 (2, 2, 3, DATE_ADD(NOW(), INTERVAL 20 DAY), 'Тест-драйв XC60 перенесён.', 'canceled'),
 (3, 4, 3, DATE_SUB(NOW(), INTERVAL 1 DAY), 'Тест-драйв EX30 пройден.', 'done');
 
-INSERT IGNORE INTO sales (id, car_id, client_id, manager_id, price, payment_type, contract_number, comment, sold_at) VALUES
-(1, 3, 3, 2, 5290000.00, 'card', 'VLV-DEMO-0001', 'Демо-продажа Volvo S90.', NOW());
+-- Демо-продажи отсутствуют.
