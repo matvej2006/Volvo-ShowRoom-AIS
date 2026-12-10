@@ -7,7 +7,7 @@ require_once __DIR__ . '/config/auth.php';
 $contacts = [
     [
         'label'   => 'Адрес салона',
-        'value'   => 'г. Москва, ул. Примерная, 1',
+        'value'   => 'г. Минск, ул. Примерная, 1',
         'hint'    => 'Бесплатная парковка для клиентов на территории салона',
         'link'    => null,
         'icon'    => '<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
@@ -21,9 +21,9 @@ $contacts = [
     ],
     [
         'label'   => 'Почта',
-        'value'   => 'info@volvo-car-mensk.com',
+        'value'   => 'volvocarsminsk@info.com',
         'hint'    => 'Ответим в течение рабочего дня',
-        'link'    => 'mailto:info@volvo-car-mensk.com',
+        'link'    => 'mailto:volvocarsminsk@info.com',
         'icon'    => '<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 6.5L21 6"/>',
     ],
     [
