@@ -51,7 +51,6 @@ require_once __DIR__ . '/config/auth.php';
 
                 $fuelLabels     = car_fuel_labels();
                 $transmissionLabels = car_transmission_labels();
-                //TODO: edit car data
                 $modelRows = db()->query(
                     'SELECT m.id AS model_id, m.name AS model_name, m.body_type,
                             c.id AS car_id, c.price, c.main_image,
